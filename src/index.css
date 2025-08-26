@@ -1,0 +1,463 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier Prime', monospace;
+  background: #000;
+  overflow: hidden;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* TV Loader Styles */
+.tv-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.tv-frame {
+  width: 80vw;
+  height: 60vh;
+  max-width: 800px;
+  max-height: 600px;
+  background: #222;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+.tv-screen {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tv-static-loader {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.static-noise {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle, transparent 20%, rgba(255,255,255,0.4) 50%),
+    linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.15) 25%, transparent 25%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(255,255,255,0.1) 1px,
+      rgba(255,255,255,0.1) 2px
+    );
+  background-size: 5px 5px, 10px 10px, 10px 10px, 100% 2px;
+  animation: staticNoise 0.08s infinite;
+}
+
+@keyframes staticNoise {
+  0% { transform: translate(0, 0); opacity: 0.8; }
+  8% { transform: translate(-2px, 1px); opacity: 0.9; }
+  16% { transform: translate(1px, -2px); opacity: 0.7; }
+  24% { transform: translate(-1px, 2px); opacity: 1; }
+  32% { transform: translate(2px, -1px); opacity: 0.6; }
+  40% { transform: translate(-2px, -1px); opacity: 0.9; }
+  48% { transform: translate(1px, 2px); opacity: 0.8; }
+  56% { transform: translate(-1px, -2px); opacity: 0.7; }
+  64% { transform: translate(2px, 1px); opacity: 1; }
+  72% { transform: translate(1px, -1px); opacity: 0.8; }
+  80% { transform: translate(-2px, 2px); opacity: 0.9; }
+  88% { transform: translate(2px, -2px); opacity: 0.7; }
+  96% { transform: translate(-1px, 1px); opacity: 0.8; }
+  100% { transform: translate(0, 0); opacity: 0.8; }
+}
+}
+
+.loading-text {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+  animation: flicker 1s infinite alternate;
+  z-index: 10;
+  position: relative;
+}
+
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+.tv-turning-on {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.horizontal-line {
+  width: 100%;
+  height: 2px;
+  background: white;
+  animation: turnOn 1s ease-out forwards;
+  box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+@keyframes turnOn {
+  0% {
+    height: 2px;
+    width: 100%;
+  }
+  50% {
+    height: 2px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(255,255,255,1);
+  }
+  100% {
+    height: 100%;
+    width: 100%;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* Retro Homepage Styles */
+.retro-homepage {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tv-static {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.static-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle, transparent 20%, rgba(255,255,255,0.08) 50%),
+    linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.02) 2px,
+      rgba(255,255,255,0.02) 4px
+    );
+  background-size: 3px 3px, 6px 6px, 6px 6px, 100% 4px;
+  animation: subtleStatic 1.5s infinite;
+}
+
+@keyframes subtleStatic {
+  0% { transform: translate(0, 0); opacity: 0.4; }
+  10% { transform: translate(-1px, 1px); opacity: 0.5; }
+  20% { transform: translate(1px, -1px); opacity: 0.3; }
+  30% { transform: translate(-1px, -1px); opacity: 0.6; }
+  40% { transform: translate(1px, 1px); opacity: 0.2; }
+  50% { transform: translate(-1px, 0); opacity: 0.5; }
+  60% { transform: translate(1px, -1px); opacity: 0.4; }
+  70% { transform: translate(0, 1px); opacity: 0.3; }
+  80% { transform: translate(-1px, -1px); opacity: 0.6; }
+  90% { transform: translate(1px, 0); opacity: 0.4; }
+  100% { transform: translate(0, 0); opacity: 0.4; }
+}
+
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(255, 255, 255, 0.05) 50%
+  );
+  background-size: 100% 3px;
+  animation: scanlines 0.8s linear infinite;
+}
+
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+}
+
+.content-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+.main-title {
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: bold;
+  letter-spacing: 0.5rem;
+  text-shadow: 
+    0 0 10px rgba(255,255,255,0.5),
+    0 0 20px rgba(255,255,255,0.3),
+    0 0 30px rgba(255,255,255,0.1);
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 
+      0 0 10px rgba(255,255,255,0.5),
+      0 0 20px rgba(255,255,255,0.3),
+      0 0 30px rgba(255,255,255,0.1);
+  }
+  to {
+    text-shadow: 
+      0 0 15px rgba(255,255,255,0.7),
+      0 0 25px rgba(255,255,255,0.4),
+      0 0 35px rgba(255,255,255,0.2);
+  }
+}
+
+.press-start-section {
+  margin: 2rem 0;
+}
+
+.press-start-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  cursor: pointer;
+  padding: 1rem 2rem;
+  letter-spacing: 0.2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+
+.press-start-btn:hover {
+  transform: scale(1.1);
+  text-shadow: 
+    0 0 10px rgba(255,255,255,1),
+    0 0 20px rgba(255,255,255,0.5);
+  animation: pulse 0.5s infinite alternate;
+}
+
+.press-start-btn.pressed {
+  transform: scale(0.95);
+  text-shadow: 
+    0 0 20px rgba(255,255,255,1),
+    0 0 30px rgba(255,255,255,0.8);
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to { opacity: 0.7; }
+}
+
+.copyright {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.1rem;
+  z-index: 20;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content-container {
+    gap: 3rem;
+    padding: 2rem;
+  }
+  
+  .main-title {
+    letter-spacing: 0.3rem;
+  }
+  
+  .press-start-btn {
+    padding: 0.8rem 1.5rem;
+    letter-spacing: 0.15rem;
+  }
+  
+  .copyright {
+    bottom: 1rem;
+    letter-spacing: 0.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-container {
+    gap: 2rem;
+  }
+  
+  .main-title {
+    letter-spacing: 0.2rem;
+  }
+  
+  .press-start-btn {
+    padding: 0.6rem 1rem;
+    letter-spacing: 0.1rem;
+  }
+}
+
+/* High DPI/Retina Display Optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .static-overlay,
+  .scanlines {
+    background-size: 1.5px 1.5px, 3px 3px, 3px 3px, 100% 2px;
+  }
+  
+  .static-noise {
+    background-size: 2.5px 2.5px, 5px 5px, 5px 5px, 100% 1px;
+  }
+}
+
+/* Coming Soon Page Styles */
+.coming-soon-page {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 1s ease-in;
+}
+
+.coming-soon-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(255,255,255,0.03) 1px,
+      rgba(255,255,255,0.03) 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(255,255,255,0.02) 1px,
+      rgba(255,255,255,0.02) 2px
+    );
+  animation: staticFlicker 2s infinite;
+  z-index: 1;
+}
+
+@keyframes staticFlicker {
+  0% { opacity: 0.3; transform: translate(0, 0); }
+  25% { opacity: 0.5; transform: translate(-0.5px, 0.5px); }
+  50% { opacity: 0.2; transform: translate(0.5px, -0.5px); }
+  75% { opacity: 0.4; transform: translate(-0.5px, -0.5px); }
+  100% { opacity: 0.3; transform: translate(0, 0); }
+}
+
+.coming-soon-title {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: bold;
+  letter-spacing: 0.5rem;
+  text-shadow: 
+    0 0 10px rgba(255,255,255,0.5),
+    0 0 20px rgba(255,255,255,0.3),
+    0 0 30px rgba(255,255,255,0.1);
+  animation: titleGlow 3s ease-in-out infinite alternate;
+  margin-bottom: 4rem;
+}
+
+.back-button-section {
+  margin: 2rem 0;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  cursor: pointer;
+  padding: 1rem 2rem;
+  letter-spacing: 0.2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+  text-shadow: 
+    0 0 10px rgba(255,255,255,1),
+    0 0 20px rgba(255,255,255,0.5);
+  animation: pulse 0.5s infinite alternate;
+}
+
+.back-btn.pressed {
+  transform: scale(0.95);
+  text-shadow: 
+    0 0 20px rgba(255,255,255,1),
+    0 0 30px rgba(255,255,255,0.8);
+}
