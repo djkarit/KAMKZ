@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import TVStatic from './TVStatic';
-import SoundEffects from './SoundEffects';
 
 interface ComingSoonProps {
   onBack: () => void;
@@ -8,11 +7,9 @@ interface ComingSoonProps {
 
 const ComingSoon: React.FC<ComingSoonProps> = ({ onBack }) => {
   const [pressedBack, setPressedBack] = useState(false);
-  const { playHoverSound, playClickSound } = SoundEffects({});
 
   const handleBackClick = () => {
     setPressedBack(true);
-    playClickSound();
     setTimeout(() => {
       setPressedBack(false);
       onBack();
@@ -20,9 +17,7 @@ const ComingSoon: React.FC<ComingSoonProps> = ({ onBack }) => {
   };
 
   const handleBackHover = () => {
-    playHoverSound();
   };
-
   return (
     <div className="coming-soon-page">
       <TVStatic />

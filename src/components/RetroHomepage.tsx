@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import TVStatic from './TVStatic';
-import SoundEffects from './SoundEffects';
 
 interface RetroHomepageProps {
   onPressStart: () => void;
@@ -8,11 +7,9 @@ interface RetroHomepageProps {
 
 const RetroHomepage: React.FC<RetroHomepageProps> = ({ onPressStart }) => {
   const [pressedStart, setPressedStart] = useState(false);
-  const { playHoverSound, playClickSound } = SoundEffects({});
 
   const handlePressStart = () => {
     setPressedStart(true);
-    playClickSound();
     setTimeout(() => {
       setPressedStart(false);
       onPressStart();
@@ -20,7 +17,6 @@ const RetroHomepage: React.FC<RetroHomepageProps> = ({ onPressStart }) => {
   };
 
   const handleStartHover = () => {
-    playHoverSound();
   };
 
   return (
@@ -29,7 +25,7 @@ const RetroHomepage: React.FC<RetroHomepageProps> = ({ onPressStart }) => {
       
       <div className="content-container">
         <div className="main-title">
-          KAMKZ
+          <img src="/images/KAMKZ LOGO.png" alt="KAMKZ logo" />
         </div>
         
         <div className="press-start-section">
@@ -37,7 +33,7 @@ const RetroHomepage: React.FC<RetroHomepageProps> = ({ onPressStart }) => {
             className={`press-start-btn ${pressedStart ? 'pressed' : ''}`}
             onClick={handlePressStart}
             onMouseEnter={handleStartHover}
-          >
+                > 
             &gt; PRESS START
           </button>
         </div>
